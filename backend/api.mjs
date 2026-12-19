@@ -23,7 +23,7 @@ async function event(req,db,{name,path,props}) {
   if(typeof name!=='string'||!/^[a-z][a-z0-9_]{1,39}$/.test(name)||typeof path!=='string'||!/^\/(?:[a-z0-9-]+\/)*$/.test(path)||path.length>180)return error(400,'invalid_event');
   const tags={};
   for(const [k,v] of Object.entries(props||{})){
-    if(!/^(tool|tool_id|capability|operation|reason|error|code|error_code|retry|probe|format|duration|step|state|where|source|tier|plan|product|offer|moment|variant|experiment|utm_source|utm_medium|utm_campaign|utm_content|action|method|device|kind|language|count|elapsed_ms|value)$/.test(k))continue;
+    if(!/^(entrance|tool|tool_id|capability|operation|reason|error|code|error_code|retry|probe|format|duration|step|state|where|source|tier|plan|product|offer|moment|variant|experiment|utm_source|utm_medium|utm_campaign|utm_content|action|method|device|kind|language|count|elapsed_ms|value)$/.test(k))continue;
     if(typeof v==='boolean'||typeof v==='number'||(typeof v==='string'&&/^[\w .:+/-]{1,80}$/.test(v)))tags[k]=v;
   }
   if(req.headers.get('x-shipsite-probe')==='1'||req.headers.has('x-shipsite-qa-visit'))tags.probe=1;
