@@ -688,7 +688,9 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-F37CFB90EC"
-  }
+  },
+  "googleSiteVerification": "gefNG81E9xdCxnbSBVr97_FgMHnFjnmfYHd_FKqq7uA"
 }
