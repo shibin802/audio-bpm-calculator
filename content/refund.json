@@ -1,0 +1,40 @@
+{
+  "title": "Audio BPM Calculator — Refund Policy",
+  "description": "Find out how to request a refund for an undelivered Batch purchase or report a billing problem.",
+  "h1": "Refund Policy",
+  "heroText": "If you paid for Batch and we didn’t deliver what you bought, we’ll refund your payment. Audio BPM Calculator is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "request-a-refund",
+      "title": "Request a refund",
+      "body": "Use the [contact form](/contact/) and include your receipt reference, charge date, amount and what wasn’t delivered. Leave out card numbers and passwords."
+    },
+    {
+      "id": "check-your-charge",
+      "title": "Check your charge",
+      "body": "Batch costs $7.99 a month; Batch (yearly) costs $79.90 a year. Both include 250 files per month, 25 files per run and 10 CSV exports per month.",
+      "items": [
+        {
+          "title": "Renewals",
+          "body": "If you only want to stop future charges, say you want to cancel; if you also want a past charge returned, identify that charge separately."
+        },
+        {
+          "title": "Rights under law",
+          "body": "This policy does not limit any refund rights you have under applicable law."
+        }
+      ]
+    },
+    {
+      "id": "try-before-paying",
+      "title": "Try one file first",
+      "body": "Before buying Batch for a drum loop collection, try the [free file tempo check](/) on one loop. Listen to the BPM estimate against the original audio before you copy BPM: half-time may fit better, and variable tempo may not fit one number."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "url": "https://site.example/refund/"
+  }
+}

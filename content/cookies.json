@@ -1,0 +1,19 @@
+{
+  "title": "Audio BPM Calculator Cookie Policy",
+  "description": "See why Audio BPM Calculator uses essential cookies for sign-in and checkout and how to clear them.",
+  "h1": "Cookie Policy",
+  "heroText": "The site does not use advertising or tracking cookies.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "essential",
+      "title": "Essential cookies",
+      "body": "Sign-in and hosted checkout use cookies to maintain your session and complete a purchase. These cookies are necessary for the actions you request, so there is no separate consent prompt."
+    },
+    {
+      "id": "clear",
+      "title": "Clear cookies",
+      "body": "Remove this site’s cookies in your browser settings to end the stored session. If you return to sign in or pay, the necessary cookies may be set again."
+    }
+  ]
+}

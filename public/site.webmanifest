@@ -1,0 +1,16 @@
+{
+  "name": "Audio BPM Calculator",
+  "short_name": "Audio BPM Calculator",
+  "description": "Estimate the tempo of a local audio file, listen to the original with a beat, and copy the BPM you choose.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#edfaf5",
+  "theme_color": "#edfaf5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

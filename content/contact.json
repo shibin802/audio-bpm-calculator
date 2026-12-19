@@ -1,0 +1,37 @@
+{
+  "title": "Audio BPM Calculator Contact",
+  "description": "Use the contact form for BPM result questions, feature requests, billing issues, or privacy requests.",
+  "h1": "Contact",
+  "heroText": "Write to the site owner using the form on this page.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "message-details",
+      "title": "What to include",
+      "body": "Choose the details below that fit your question.",
+      "items": [
+        {
+          "title": "An unexpected result",
+          "body": "Describe the recording’s format and length, the BPM shown, and the BPM you expected. Say how you counted it and which browser you used."
+        },
+        {
+          "title": "A feature request",
+          "body": "Tell us which step of checking or organizing your recordings you couldn’t complete."
+        },
+        {
+          "title": "A billing question",
+          "body": "Include the account email and receipt reference, but no card details."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Say what information you want to access, correct, or delete."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What we can review",
+      "body": "We can look into tempo checks on this site. We can’t edit your recording or fix its timing in your project."
+    }
+  ]
+}

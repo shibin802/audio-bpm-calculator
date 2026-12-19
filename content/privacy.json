@@ -1,0 +1,44 @@
+{
+  "title": "Audio BPM Calculator Privacy Policy",
+  "description": "See what stays in your browser and how Audio BPM Calculator handles sign-in, payments, and privacy requests.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy covers data used to provide the calculator and manage purchases.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "files",
+      "title": "Files and results",
+      "body": "The [calculator](/) processes your recording and settings in your browser for the current request. We do not receive the audio. Your result is not kept after the request unless you save it yourself."
+    },
+    {
+      "id": "accounts",
+      "title": "Accounts and checkout",
+      "body": "For [Batch subscriptions](/pricing/), your sign-in provider handles your account email for access, purchases, receipts, and notices. The hosted payment provider handles and retains card details; this site does not store them.",
+      "items": [
+        {
+          "title": "Retention",
+          "body": "We keep your account email while the account is open, then delete it on request."
+        },
+        {
+          "title": "Batch exports",
+          "body": "When you request an export, the site verifies your subscription and processes only the confirmed fields needed to produce the table, without keeping an export copy."
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "title": "Your privacy requests",
+      "body": "Use the [contact form](/contact/) to ask for access, correction, or deletion of your data. Include the account email if your request concerns a subscription."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "url": "https://site.example/privacy/",
+    "author": {
+      "@type": "Organization",
+      "name": "Audio BPM Calculator"
+    }
+  }
+}

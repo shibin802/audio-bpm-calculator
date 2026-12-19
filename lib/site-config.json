@@ -1,0 +1,671 @@
+{
+  "title": "Audio BPM Calculator",
+  "description": "Estimate the tempo of a local audio file, listen to the original with a beat, and copy the BPM you choose.",
+  "brandName": "Audio BPM Calculator",
+  "domain": "audio-bpm-calculator.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Audio BPM Calculator — Free File Tempo Check",
+    "description": "Use Audio BPM Calculator to estimate tempo from one audio file for free, listen with synchronized clicks, and copy the BPM you confirm.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Calculator",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "c77d1fee65a1898ca313c01f9f50ae905b0b82456965b6450f21ac18afcfd75f",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:14685572b83ee6196a165fe20bc4e5c6e4cbeea063cd20d22428668c1044b0b6",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-19"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Audio BPM Calculator Pricing",
+    "description": "Audio BPM Calculator pricing for occasional file checks and Batch subscriptions for producers who review and export confirmed tempos.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "b83045a30a8aa956953b152f88bf34806743552ebb7ebd33a54632abee611394",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:5c548204a6b2608eca25695b3e89d3b83a206bcf6a7910944bd01862cfe84579",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-19"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Audio BPM Calculator Privacy Policy",
+    "description": "See what stays in your browser and how Audio BPM Calculator handles sign-in, payments, and privacy requests.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "46d93a13bd23275390c34d65ad2465e32e9a76b165bc5af62a4c34146dc7a7c3",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:56e586d1fb5674319beaae00716394a1c38de18d5533c2066d268b128073e58b",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-19"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Audio BPM Calculator Contact",
+    "description": "Use the contact form for BPM result questions, feature requests, billing issues, or privacy requests.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Audio BPM Calculator Contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "cbbe5c73c3dbb3ad7fd3609590ddfa8d211931a3488ec7a048b3e85eb1d5118f",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:0fd7d2f9c73f9c6933e3b08bf27b00b397f586b59c270e167b06db5a57edf5b0",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-19"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Audio BPM Calculator Terms of Service",
+    "description": "Read the terms for using Audio BPM Calculator and its tempo estimates.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Audio BPM Calculator Terms of Service",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c9c1ea2b374bf9877dfd4df7a8026b7debe0c0b71096d75ebda566ce9faacf55",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:3f3decb5238870b829826854abad5679ee3c20f56ed7bc7d39e63b734c196f00",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-19"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Audio BPM Calculator Cookie Policy",
+    "description": "See why Audio BPM Calculator uses essential cookies for sign-in and checkout and how to clear them.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Audio BPM Calculator Cookie Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "4cad5793a0ea607d3869b49e9b663557e410b097a2210392e6a9532c0976e5dd",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:b60a37701562358c5e6a1375a5c5de3e44bfd1b1a468eb816056db9058af5f63",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-19"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Audio BPM Calculator — Refund Policy",
+    "description": "Find out how to request a refund for an undelivered Batch purchase or report a billing problem.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Audio BPM Calculator — Refund Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "71a242e9acaa92412d91dea04389f98fd3a7076ce178b5308c735f97dbb1a85b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:2168c4e4c493b671b3034c3deb5aa75a0597dcd066f3d74ed2531e5f2f8d4a9b",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-19"
+  }
+],
+  "nav": [
+  {
+    "label": "Calculator",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#edfaf5",
+  "surface": "#65e5be",
+  "text": "#092e30",
+  "accent": "#093e40",
+  "font": "DM Sans, sans-serif"
+},
+  "visual": {
+  "navigationModel": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "iconLanguage": "",
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [],
+  "typeScale": 1.3,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 80,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#edfaf5",
+    "surface": "#65e5be",
+    "text": "#092e30",
+    "accent": "#093e40",
+    "secondary": "#206159",
+    "gradient": {
+      "angle": 150,
+      "from": "#d2e3df",
+      "to": "#a9c2bf"
+    },
+    "font": "DM Sans, sans-serif",
+    "headingFont": "Barlow Condensed, sans-serif"
+  },
+  "variantDefaults": {},
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1
+    },
+    "headingTracking": "-0.02em",
+    "textureOpacity": 0
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Listen before you copy",
+    "lede": "Audio BPM Calculator estimates beats per minute (BPM) from one audio file at a time, free and without an account."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero"
+      },
+      {
+        "type": "tool",
+        "variant": "长短拍文件入口原位换为速度算式",
+        "source": "tool",
+        "capability": "tempo"
+      },
+      {
+        "type": "prose",
+        "source": "method"
+      },
+      {
+        "type": "steps",
+        "source": "verify-tempo"
+      },
+      {
+        "type": "media",
+        "source": "verify-tempo"
+      },
+      {
+        "type": "prose",
+        "source": "example-and-limits"
+      },
+      {
+        "type": "actions",
+        "source": "back-to-tool"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "cards",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "comparison"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "actions",
+          "variant": "联系表单与发送反馈",
+          "source": "message-details"
+        },
+        {
+          "type": "prose",
+          "source": "scope"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "files"
+        },
+        {
+          "type": "prose",
+          "source": "accounts"
+        },
+        {
+          "type": "prose",
+          "source": "rights"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "estimates"
+        },
+        {
+          "type": "prose",
+          "source": "access"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "essential"
+        },
+        {
+          "type": "prose",
+          "source": "clear"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "request-a-refund"
+        },
+        {
+          "type": "prose",
+          "source": "check-your-charge"
+        },
+        {
+          "type": "prose",
+          "source": "try-before-paying"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "tool",
+          "variant": "长短拍文件入口原位换为速度算式",
+          "source": "tool",
+          "capability": "tempo"
+        },
+        {
+          "type": "prose",
+          "source": "method"
+        },
+        {
+          "type": "steps",
+          "source": "verify-tempo"
+        },
+        {
+          "type": "media",
+          "source": "verify-tempo"
+        },
+        {
+          "type": "prose",
+          "source": "example-and-limits"
+        },
+        {
+          "type": "actions",
+          "source": "back-to-tool"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "tempo",
+    "title": "Audio BPM Calculator",
+    "jtbd": "Estimate BPM candidates from a local audio file, play the original with synchronized clicks at the estimated, half-time, or double-time BPM, and copy the confirmed BPM.",
+    "inputs": [
+      {
+        "id": "audio",
+        "kind": "file",
+        "label": "Choose audio file",
+        "required": true,
+        "typical": {
+          "kind": "instrumental",
+          "profile": "一分钟有清晰鼓点的循环录音，立体声 WAV，约10 MB"
+        }
+      }
+    ],
+    "output": {
+      "label": "Estimated BPM",
+      "description": "Estimated BPM with half-time and double-time options, synchronized playback and numeric copy."
+    },
+    "acceptance": [
+      {
+        "id": "pulse",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "120"
+          }
+        ],
+        "files": {
+          "audio": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Your recording stays in your browser."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Estimate BPM candidates from a local audio file, play the original with synchronized clicks at the estimated, half-time, or double-time BPM, and copy the confirmed BPM."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "9843874a16a58d23fed9f189ad39d6f8ebaee9cc06bffd1c8f7263741f259d2d",
+  "assetPlan": [
+  {
+    "path": "/images/entities/listen-and-confirm.svg",
+    "subject": "Listen and confirm",
+    "purpose": "",
+    "alt": "Listen and confirm",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Listen and confirm",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/take-results-into-a-project.svg",
+    "subject": "Take results into a project",
+    "purpose": "",
+    "alt": "Take results into a project",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Take results into a project",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#EDFAF5;--text:#092E30;--accent:#093E40;--on-accent:#FFFFFF;--surface:#65E5BE;--surface-alt:#C6F6E6;--line:#206159;--radius:18px}body{background:var(--background);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6}h1,h2,h3,output{font-family:'Barlow Condensed',sans-serif;font-weight:700}.ss-tool,.ss-drop{background:var(--surface);border-radius:var(--radius)}.ss-drop{border:2px dashed var(--line)}.ss-drop.drag-over{background:#4BD3AE;border-style:solid}.ss-primary{background:var(--accent);color:white}.ss-secondary,input,select{background:white;color:var(--text);border:2px solid var(--line)}button,input,select{border-radius:8px;font:inherit}button{font-weight:700;transition:transform .14s}button:hover,button:active{background:#06292A;color:white}button:active{transform:scale(.98);background:#031B1C}button:disabled,[aria-disabled=true]{opacity:.55}a{color:inherit}a:hover{text-decoration-thickness:3px}:focus-visible{outline:3px solid #092E30;outline-offset:3px}input:hover,select:hover{border-color:#092E30}output{font-variant-numeric:tabular-nums;animation:enter .18s ease-out}@keyframes enter{from{opacity:0;transform:translateY(4px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "tempo"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Calculator",
+    "links": [
+      {
+        "label": "Calculator",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Audio BPM Calculator Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Policies",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Audio BPM Calculator is independently run by its owner."
+}

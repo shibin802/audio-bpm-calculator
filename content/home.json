@@ -1,0 +1,81 @@
+{
+  "title": "Audio BPM Calculator — Free File Tempo Check",
+  "description": "Use Audio BPM Calculator to estimate tempo from one audio file for free, listen with synchronized clicks, and copy the BPM you confirm.",
+  "h1": "Audio BPM Calculator",
+  "heroText": "Audio BPM Calculator estimates beats per minute (BPM) from one audio file at a time, free and without an account.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Check a recording",
+      "body": "Use the recording you intend to put in your project. A different edit or live take can have a different pace even when it has the same title."
+    },
+    {
+      "id": "method",
+      "title": "How tempo detection works",
+      "body": "Local processing keeps the recording in your browser. See the [file privacy policy](/privacy/) for what happens to other data.",
+      "items": [
+        {
+          "title": "Decode the recording",
+          "body": "Available audio formats depend on what your browser can decode. [MDN’s browser audio documentation](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) explains why decoding needs a complete file rather than a fragment of file data (read December 19, 2026)."
+        },
+        {
+          "title": "Look for recurring accents",
+          "body": "The estimate looks for repeating gaps between changes in sound. A recurring kick or strum can provide a useful timing cue even if the loudest sound varies across the recording."
+        }
+      ]
+    },
+    {
+      "id": "verify-tempo",
+      "title": "Listen before you copy",
+      "body": "The same recording can support more than one count. Listen for how the synchronized clicks sit against its strongest recurring accents, without changing the speed of the original audio.",
+      "steps": [
+        {
+          "title": "Compare the counts",
+          "body": "At half-time, the click marks every other beat of the estimate. At double-time, it also marks the space halfway between each pair of estimated beats."
+        },
+        {
+          "title": "Match your project",
+          "body": "Choose the count that gives you the beat grid you want to edit against, then copy the confirmed BPM into your project’s tempo field."
+        }
+      ]
+    },
+    {
+      "id": "example-and-limits",
+      "title": "Example and limits",
+      "body": "A drum loop with a beat every 0.5 seconds works out to 60 ÷ 0.5 = 120 BPM. That is a worked example, not a measured result from your recording.",
+      "items": [
+        {
+          "title": "Short or sparse clips",
+          "body": "A single drum hit gives no repeated interval to measure. Use a longer passage with a clear pulse if the estimate is uncertain."
+        },
+        {
+          "title": "Variable tempo",
+          "body": "If a performance speeds up or slows down, one number may fit one passage and drift in another. Check the passage you need to edit rather than treating the result as a tempo map."
+        }
+      ]
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Check your file’s tempo",
+      "body": "Return to the calculator."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Audio BPM Calculator",
+    "url": "https://site.example/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web browser",
+    "offers": {
+      "@type": "Offer",
+      "price": 0,
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Audio BPM Calculator"
+    }
+  }
+}

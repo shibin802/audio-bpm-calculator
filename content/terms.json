@@ -1,0 +1,24 @@
+{
+  "title": "Audio BPM Calculator Terms of Service",
+  "description": "Read the terms for using Audio BPM Calculator and its tempo estimates.",
+  "h1": "Terms of Service",
+  "heroText": "Audio BPM Calculator is an independent site run by its owner and is not affiliated with the brands it names.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Use of the site",
+      "body": "Use recordings you have the right to process. Do not interfere with the service or use it for unlawful activity."
+    },
+    {
+      "id": "estimates",
+      "title": "Estimates and responsibility",
+      "body": "BPM results are estimates, not a warranty of accuracy or fitness for your project. To the extent the law allows, the site is not liable for losses caused by reliance on an estimate or interruption of the service."
+    },
+    {
+      "id": "access",
+      "title": "Account access",
+      "body": "We may suspend or terminate access for misuse or a breach of these terms. For questions about charges, see the [refund policy](/refund/)."
+    }
+  ]
+}
