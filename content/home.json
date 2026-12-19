@@ -17,7 +17,7 @@
       "items": [
         {
           "title": "Read the audio",
-          "body": "Try a complete MP3 or WAV file. Support for other formats, including M4A and FLAC, depends on your browser. If decoding fails, export a fresh WAV from your audio editor instead of renaming the file."
+          "body": "For local processing, choose audio formats your browser can play. Try a complete MP3 or WAV file. Support for other formats, including M4A and FLAC, depends on your browser. If decoding fails, export a fresh WAV from your audio editor instead of renaming the file."
         },
         {
           "title": "Find a repeating pulse",
@@ -36,7 +36,7 @@
         },
         {
           "title": "Set your project tempo",
-          "body": "Choose the spacing that fits your editing grid. Press Copy confirmed BPM and paste the number into your project’s tempo field. Your audio file stays unchanged."
+          "body": "Choose the spacing that fits your editing grid. To copy BPM without the unit, use the button beside your result. Press Copy confirmed BPM and paste the number into your project’s tempo field. Your audio file stays unchanged."
         }
       ]
     },

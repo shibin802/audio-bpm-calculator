@@ -1,4 +1,5 @@
 'use client';
+import {track} from '@/lib/shipsite-events';
 import {useState,useRef,useEffect} from 'react';
 import {Dropzone,ToolFrame,PrimaryAction} from '@/components/Layout';
 import type {uiStringsFor} from '@/lib/ui-strings';
@@ -53,7 +54,7 @@ function Result({answer,u}:{answer:Answer;u:Labels}){
    } catch {if(live.current===run||!run){stop();setError(true);}}
  }
  function change(n:number,f:number){setCopy('');setPick(n);setFactor(f);if(playing)void play(position,60/(candidates[n].bpm*f),candidates[n].phase);}
- async function confirm(){try{await navigator.clipboard.writeText(String(speed));setCopy('ok');}catch{setCopy('manual');}}
+ async function confirm(){try{await navigator.clipboard.writeText(String(speed));setCopy('ok');track('export',{format:'bpm'});}catch{setCopy('manual');}}
  return <section className="answer" data-tool-output="tempo" aria-label={u.result}>
   <div className="equation" key={speed}><span>60 ÷ {+interval.toFixed(4)} {u.seconds} {Math.abs(+interval.toFixed(4)-interval)<1e-8?'=':'≈'}</span> <strong>{speed} <small>{u.bpm}</small></strong></div>
   {c.weak&&<p>{u.weak}</p>}
@@ -65,7 +66,7 @@ function Result({answer,u}:{answer:Answer;u:Labels}){
   <div className="seek"><output>{clock(position)}</output><input type="range" aria-label={u.seek} min="0" max={buffer.duration} step="0.1" value={position} onChange={e=>{const t=+e.target.value;setPosition(t);if(playing)void play(t);}}/><span>{clock(buffer.duration)}</span></div>
   {error&&<p role="alert">{u.playError}</p>}
   <PrimaryAction onClick={confirm}>{copy==='ok'?u.copied:u.copy}</PrimaryAction>
-  {copy==='manual'&&<label>{u.manual}<input type="text" value={speed} readOnly onFocus={e=>e.target.select()}/></label>}
+  {copy==='manual'&&<label>{u.manual}<input type="text" value={speed} onCopy={()=>track('export',{format:'bpm'})} readOnly onFocus={e=>e.target.select()}/></label>}
   {copy&&<details><summary>{u.more}</summary><a href="/pricing/">{u.plans}</a></details>}
  </section>;
 }
