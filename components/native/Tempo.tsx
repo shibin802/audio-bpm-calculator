@@ -2,27 +2,39 @@
 import {useState,useRef,useEffect} from 'react';
 import {Dropzone,ToolFrame,PrimaryAction} from '@/components/Layout';
 import type {uiStringsFor} from '@/lib/ui-strings';
+import {clickMix,decodeLocal,type Recording} from './pcm';
 type Labels=ReturnType<typeof uiStringsFor>;
 type Candidate={bpm:number;phase:number;weak:boolean};
-type Answer={buffer:AudioBuffer; candidates:Candidate[]};
+type Answer={buffer:Recording; candidates:Candidate[]};
 const clock=(time:number)=>`${Math.floor(time/60)}:${String(Math.floor(time%60)).padStart(2,'0')}`;
 
 function Result({answer,u}:{answer:Answer;u:Labels}){
  const {buffer,candidates}=answer;
  const [pick,setPick]=useState(0),[factor,setFactor]=useState(1),[playing,setPlaying]=useState(false),[position,setPosition]=useState(0),[copy,setCopy]=useState(''),[error,setError]=useState(false);
+ const player=useRef<HTMLAudioElement|null>(null);
  const live=useRef<{ctx:AudioContext;start:number;frame:number}|null>(null);
  const c=candidates[pick], speed=+(c.bpm*factor).toFixed(2), interval=60/speed;
  function stop(){
+   if(player.current){player.current.pause();URL.revokeObjectURL(player.current.src);player.current=null;}
    const old=live.current; live.current=null;
    if(old){cancelAnimationFrame(old.frame);void old.ctx.close().catch(()=>{});}
    setPlaying(false);
  }
- useEffect(()=>()=>{const p=live.current;if(p){cancelAnimationFrame(p.frame);void p.ctx.close();}},[]);
+ useEffect(()=>()=>{if(player.current){player.current.pause();URL.revokeObjectURL(player.current.src);}const p=live.current;if(p){cancelAnimationFrame(p.frame);void p.ctx.close();}},[]);
  async function play(offset:number,period=interval,phase=c.phase){
    stop(); setError(false);
    if(offset>=buffer.duration) offset=0;
    let run;
    try{
+     if(typeof AudioContext==='undefined'||!(buffer instanceof AudioBuffer)){
+       const audio=new Audio(clickMix(buffer,period,phase));player.current=audio;
+       audio.onended=()=>{if(player.current===audio){stop();setPosition(0);}};
+       audio.ontimeupdate=()=>{if(player.current===audio)setPosition(audio.currentTime);};
+       audio.onloadedmetadata=()=>{if(player.current===audio)audio.currentTime=offset;};
+       setPlaying(true);
+       try{await audio.play();}catch{if(player.current===audio){stop();setError(true);}}
+       return;
+     }
      const ctx=new AudioContext();
      const session={ctx,start:0,frame:0};run=session;live.current=session;
      setPlaying(true);
@@ -64,11 +76,21 @@ export default function Tempo({u}:{u:Labels}){
  const [file,setFile]=useState<File>(),[step,setStep]=useState(0),[done,setDone]=useState(0),[count,setCount]=useState(''),[error,setError]=useState(''),[answer,setAnswer]=useState<Answer>();
  const [over,setOver]=useState(false);
  const job=useRef<{reader:FileReader;worker?:Worker}|null>(null);
- function terminate(){const prev=job.current;job.current=null;prev?.worker?.terminate();prev?.reader.abort();}
+ const [demo,setDemo]=useState(false);
+ const sample=useRef<AbortController|null>(null),[loading,setLoading]=useState(false);
+ async function example(){
+  clear();const request=new AbortController();sample.current=request;setLoading(true);
+  try{
+   const res=await fetch('/funk-game-loop.mp3',{signal:request.signal});if(!res.ok)throw Error();
+   const data=await res.blob();
+   if(!request.signal.aborted)start(new File([data],'Funk Game Loop.mp3',{type:'audio/mpeg'}),true);
+  }catch{if(!request.signal.aborted){setError(u.demoError);setLoading(false)}}
+ }
+ function terminate(){sample.current?.abort();sample.current=null;setLoading(false);const prev=job.current;job.current=null;prev?.worker?.terminate();prev?.reader.abort();}
  useEffect(()=>terminate,[]);
  function clear(){terminate();setStep(0);setDone(0);setCount('');setFile(undefined);setAnswer(undefined);setError('');}
- function start(f:File){
-  clear();setFile(f);setStep(1);
+ function start(f:File,isDemo=false){
+  clear();setDemo(isDemo);setFile(f);setStep(1);
   const reader=new FileReader(), current:{reader:FileReader;worker?:Worker}={reader};job.current=current;
   const active=()=>job.current===current;
   function fail(message:string){if(!active())return;terminate();setStep(0);setError(message);}
@@ -76,8 +98,8 @@ export default function Tempo({u}:{u:Labels}){
   reader.onprogress=e=>{if(active()&&e.total)setDone(25*e.loaded/e.total);};
   reader.onload=async()=>{
    if(!active())return;setStep(2);
-   let buffer:AudioBuffer;
-   try{buffer=await new OfflineAudioContext(1,1,22050).decodeAudioData(reader.result as ArrayBuffer);}catch{fail(u.decodeError);return;}
+   let buffer:Recording;
+   try{buffer=typeof OfflineAudioContext==='undefined'?await decodeLocal(reader.result as ArrayBuffer):await new OfflineAudioContext(1,1,22050).decodeAudioData(reader.result as ArrayBuffer);}catch{fail(typeof OfflineAudioContext==='undefined'?u.needWav:u.decodeError);return;}
    if(!active())return;
    setStep(3);setDone(40);
    try{
@@ -116,7 +138,8 @@ export default function Tempo({u}:{u:Labels}){
    {!!step&&<div className="wait"><p role="status">{stages.map((label,i)=><span key={i} aria-current={i===step-1?'step':undefined}>{i<step-1?'✓ ':''}{label}</span>)}</p><progress aria-label={stages[step-1]} value={step===2?undefined:done} max="100"/>{count}<button type="button" className="quiet" onClick={clear}>{u.cancel}</button></div>}
    {error&&<p role="alert">{error}</p>}
    {answer&&<Result answer={answer} u={u}/>}
-   {!file&&<p className="hint">{u.hint}</p>}
+   {!file&&<p className="hint">{u.hint} <button type="button" className="quiet" data-shipsite-example="audio" onClick={example} disabled={loading}>{loading?u.loadingDemo:u.example}</button></p>}
+  {(!file||demo)&&<small className="songCredit" data-shipsite-example-credit><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Funk%20Game%20Loop.mp3">{u.songCredit}</a> (<a href="https://creativecommons.org/licenses/by/4.0/">{u.license}</a>)</small>}
   </ToolFrame>
  </div>;
 }

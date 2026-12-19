@@ -8,27 +8,27 @@
     {
       "id": "request-a-refund",
       "title": "Request a refund",
-      "body": "Use the [contact form](/contact/) and include your receipt reference, charge date, amount and what wasn’t delivered. Leave out card numbers and passwords."
+      "body": "Open the [contact form](/contact/), enter your reply email and put “Refund” in the subject. Include your receipt reference, charge date, amount and what you didn’t receive. Don’t send passwords, card numbers or audio files."
     },
     {
       "id": "check-your-charge",
       "title": "Check your charge",
-      "body": "Batch costs $7.99 a month; Batch (yearly) costs $79.90 a year. Both include 250 files per month, 25 files per run and 10 CSV exports per month.",
+      "body": "Batch isn’t currently for sale. The free calculator has no checkout. If you see a charge you don’t recognize, compare the merchant on your statement with the receipt before reporting it.",
       "items": [
         {
           "title": "Renewals",
-          "body": "If you only want to stop future charges, say you want to cancel; if you also want a past charge returned, identify that charge separately."
+          "body": "If you need to stop future payments, ask for cancellation. To request a refund as well, identify the specific payment you want returned."
         },
         {
           "title": "Rights under law",
-          "body": "This policy does not limit any refund rights you have under applicable law."
+          "body": "You keep all refund rights provided by applicable law."
         }
       ]
     },
     {
       "id": "try-before-paying",
-      "title": "Try one file first",
-      "body": "Before buying Batch for a drum loop collection, try the [free file tempo check](/) on one loop. Listen to the BPM estimate against the original audio before you copy BPM: half-time may fit better, and variable tempo may not fit one number."
+      "title": "Check a file for free",
+      "body": "The [free file tempo check](/) works without payment or an account. You can hear clicks against your recording, compare half-time and double-time, and copy the BPM you choose."
     }
   ],
   "schema": {

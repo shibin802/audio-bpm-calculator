@@ -8,47 +8,47 @@
     {
       "id": "acceptable-use",
       "title": "Acceptable Use",
-      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
+      "body": "Use the [calculator](/) lawfully and only with recordings you have the right to process. Respect copyright and other rights. Don’t disrupt or overload the site, bypass its protections or use automated tools to scrape it at volume. We may block use that breaks these rules."
     },
     {
       "id": "warranty-boundary",
-      "title": "Warranty Boundary",
-      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
+      "title": "No guarantee of accuracy",
+      "body": "We provide the site “as is”, without express or implied warranties of accuracy, fitness for a particular purpose or uninterrupted availability. The BPM is an estimate. Check the synchronized clicks against the passage you plan to edit before relying on a tempo."
     },
     {
       "id": "liability",
       "title": "Liability",
-      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
+      "body": "To the extent permitted by law, the operator isn’t liable for indirect, incidental or consequential loss from using the site or being unable to use it. This includes lost data or recordings. Keep a separate copy of your original files."
     },
     {
       "id": "termination",
-      "title": "Termination",
-      "body": "You can stop using the site at any time. The operator may suspend or end access for use that breaks these terms, and may change or close the site or any feature of it; what happens to the remaining period of a paid plan is set out in the refund policy."
+      "title": "Ending access",
+      "body": "You can stop using the site at any time. We may suspend or end access for violations of these terms. We may also change or discontinue a feature or close the site. If you paid for a service we didn’t deliver, see our [refund policy](/refund/)."
     },
     {
       "id": "non-affiliation",
       "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "body": "This independent, unofficial site has no affiliation with the products or trademark holders it describes. They don’t sponsor or endorse it. All trademarks belong to their respective owners."
     },
     {
       "id": "terms",
-      "title": "Terms",
-      "body": "By using Audio BPM Calculator you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use; use beyond the free allowance needs an account, and the price, renewal, cancellation and refund of a paid plan are as stated on the pricing page and in the refund policy."
+      "title": "Agreement and cost",
+      "body": "Using Audio BPM Calculator means you agree to these terms. Please stop using it if you disagree. Single-file tempo checks are free, with no account required. The [pricing page](/pricing/) describes what’s included. Batch is not currently for sale."
     },
     {
       "id": "your-content",
-      "title": "Your Content",
-      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results."
+      "title": "Your content",
+      "body": "You retain your rights to the recordings, text and settings you provide. The calculator uses them only for the requested check, without sending your audio to the operator. You remain responsible for the material you choose and how you use the result."
     },
     {
       "id": "intellectual-property",
-      "title": "Intellectual Property",
-      "body": "The site's text, design, code and images belong to the operator of Audio BPM Calculator or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
+      "title": "Intellectual property",
+      "body": "You may use your tempo results for personal or commercial projects. This doesn’t grant rights to the source recording. The operator or its licensors own the site’s text, code, images and design. You may not copy or resell the site itself without permission."
     },
     {
       "id": "changes-to-these-terms",
-      "title": "Changes To These Terms",
-      "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them."
+      "title": "Changes to these terms",
+      "body": "We may revise these terms as the service changes. Updates apply from the time they appear on this page. Continuing to use the calculator after an update means you accept the revised terms."
     }
   ],
   "schema": {

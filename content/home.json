@@ -8,57 +8,57 @@
     {
       "id": "tool",
       "title": "Check a recording",
-      "body": "Use the recording you intend to put in your project. A different edit or live take can have a different pace even when it has the same title."
+      "body": "Choose the take you’ll actually use. A live version and a studio edit can share a title but have different tempos. Analysis starts as soon as you pick the file."
     },
     {
       "id": "method",
       "title": "How tempo detection works",
-      "body": "Local processing keeps the recording in your browser. See the [file privacy policy](/privacy/) for what happens to other data.",
+      "body": "Your browser reads the recording locally. Only you hear the audio. See the [privacy policy](/privacy/) for how the site handles other data.",
       "items": [
         {
-          "title": "Decode the recording",
-          "body": "Available audio formats depend on what your browser can decode. [MDN’s browser audio documentation](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) explains why decoding needs a complete file rather than a fragment of file data (read December 19, 2026)."
+          "title": "Read the audio",
+          "body": "Try a complete MP3 or WAV file. Support for other formats, including M4A and FLAC, depends on your browser. If decoding fails, export a fresh WAV from your audio editor instead of renaming the file."
         },
         {
-          "title": "Look for recurring accents",
-          "body": "The estimate looks for repeating gaps between changes in sound. A recurring kick or strum can provide a useful timing cue even if the loudest sound varies across the recording."
+          "title": "Find a repeating pulse",
+          "body": "The calculator looks for changes in low, middle and high frequencies, then compares the gaps between them across the track. When several patterns stand out, BPM candidates lets you audition up to three estimates."
         }
       ]
     },
     {
       "id": "verify-tempo",
       "title": "Listen before you copy",
-      "body": "The same recording can support more than one count. Listen for how the synchronized clicks sit against its strongest recurring accents, without changing the speed of the original audio.",
+      "body": "Press Play with clicks. Listen for clicks that land on the kick, then drag the slider to another verse. The recording stays at its original speed. Each row below shows four seconds of clicks at a different BPM.",
       "steps": [
         {
           "title": "Compare the counts",
-          "body": "At half-time, the click marks every other beat of the estimate. At double-time, it also marks the space halfway between each pair of estimated beats."
+          "body": "For a 120 BPM estimate, choose Half-time under Click tempo to hear 60 clicks per minute, one on every other beat. Double-time adds a click between beats for 240 BPM."
         },
         {
-          "title": "Match your project",
-          "body": "Choose the count that gives you the beat grid you want to edit against, then copy the confirmed BPM into your project’s tempo field."
+          "title": "Set your project tempo",
+          "body": "Choose the spacing that fits your editing grid. Press Copy confirmed BPM and paste the number into your project’s tempo field. Your audio file stays unchanged."
         }
       ]
     },
     {
       "id": "example-and-limits",
-      "title": "Example and limits",
-      "body": "A drum loop with a beat every 0.5 seconds works out to 60 ÷ 0.5 = 120 BPM. That is a worked example, not a measured result from your recording.",
+      "title": "What the number means",
+      "body": "If a drum loop has a beat every 0.5 seconds, the calculation is 60 ÷ 0.5 = 120 BPM. That calculation assumes the gap between beats stays the same.",
       "items": [
         {
           "title": "Short or sparse clips",
-          "body": "A single drum hit gives no repeated interval to measure. Use a longer passage with a clear pulse if the estimate is uncertain."
+          "body": "One drum hit gives no repeated interval. If the estimate looks uncertain, try a longer passage that includes several bars of the beat."
         },
         {
           "title": "Variable tempo",
-          "body": "If a performance speeds up or slows down, one number may fit one passage and drift in another. Check the passage you need to edit rather than treating the result as a tempo map."
+          "body": "A live drummer may speed up into the chorus. If the clicks drift, check an excerpt of the passage you need. One BPM value can’t describe an entire tempo change."
         }
       ]
     },
     {
       "id": "back-to-tool",
-      "title": "Check your file’s tempo",
-      "body": "Return to the calculator."
+      "title": "Check your next recording",
+      "body": "Compare another take against its own beat before you set the project grid."
     }
   ],
   "schema": {

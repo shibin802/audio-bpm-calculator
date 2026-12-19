@@ -1,48 +1,33 @@
 {
   "title": "Audio BPM Calculator Pricing",
-  "description": "Audio BPM Calculator pricing for occasional file checks and Batch subscriptions for producers who review and export confirmed tempos.",
+  "description": "Audio BPM Calculator is free for one recording at a time. Compare the current file check with planned Batch features.",
   "h1": "Audio BPM Calculator Pricing",
   "heroText": "For producers checking an unfamiliar recording or organizing tempos across a collection of takes.",
-  "ctas": [
-    {
-      "label": "Subscribe monthly",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "batch"
-    },
-    {
-      "label": "Subscribe yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "batch-annual"
-    }
-  ],
+  "ctas": [],
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "Card payments through hosted checkout.",
+      "title": "Free file checks",
+      "body": "Check as many takes as you need, one recording at a time. No account or payment details are required.",
       "items": [
         {
-          "title": "Free",
-          "body": "For the occasional check. Work with one file at a time, no account needed."
+          "title": "Find the beat.",
+          "body": "Choose a recording to estimate its tempo in your browser."
         },
         {
-          "title": "Batch",
-          "body": "$7.99 a month. For a project with several takes to check. Up to 25 files per run, 250 file checks and 10 CSV exports per month."
+          "title": "Listen before you decide.",
+          "body": "Compare the click with your track and try a slower or faster count."
         },
         {
-          "title": "Batch",
-          "body": "$6.66 a month equivalent, billed $79.90 yearly; save about 17%. For year-round review. Up to 25 files per run, 250 file checks and 10 CSV exports per month."
+          "title": "Copy the BPM.",
+          "body": "Take the selected number straight into your project’s tempo field."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "Compare workflows",
-      "body": "Choose Batch for a collection you want to review together.",
+      "body": "Batch is coming soon. The collection review and CSV export shown below are planned features, not part of the current calculator.",
       "table": {
         "caption": "Tempo review and export",
         "columns": [
@@ -70,99 +55,35 @@
     },
     {
       "id": "faq",
-      "title": "Billing questions",
-      "body": "Keep your receipt reference handy if you need help with a charge."
+      "title": "Pricing questions",
+      "body": "The free calculator has no subscription or trial period."
     }
   ],
   "faq": [
     {
-      "question": "When does my subscription renew?",
-      "answer": "It renews at the listed price on your chosen billing schedule unless cancelled. Check the first charge and any tax in checkout before paying."
+      "question": "Does a second recording cost extra?",
+      "answer": "No. Copy your first tempo before you choose another file, because the new result replaces the previous one."
     },
     {
-      "question": "When do Batch allowances reset?",
-      "answer": "They reset monthly from the subscription start date on either billing schedule. Unused allowance does not roll over, and [free file checks](/) do not count against it."
+      "question": "Do I have to pay to hear the clicks?",
+      "answer": "No. Playback, the click and the alternate tempo counts are included with each check."
     },
     {
-      "question": "How do I cancel?",
-      "answer": "Cancel in your account before renewal. You keep access through the paid period."
+      "question": "Can I keep a list of tempos?",
+      "answer": "Paste the number for each take into your own spreadsheet beside its filename. The calculator doesn’t save a library of your tracks."
     },
     {
-      "question": "What if Batch isn’t delivered?",
-      "answer": "If Batch isn’t delivered within seven days of purchase, you can get a full refund. See the [refund policy](/refund/) for how to request it."
+      "question": "Can I order Batch now?",
+      "answer": "No. Batch isn’t for sale, and you can’t reserve it or start a paid plan here."
     },
     {
-      "question": "Where can I read about account and payment data?",
-      "answer": "The [privacy policy](/privacy/) explains what sign-in and checkout providers handle."
+      "question": "What if I see a charge I don’t recognize?",
+      "answer": "Check the merchant on the receipt. This calculator isn’t taking payments. If the receipt names Audio BPM Calculator, use the contact form and include the reference, never a card number."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Product",
-        "name": "Audio BPM Calculator",
-        "url": "https://site.example/pricing/",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Batch",
-            "price": 7.99,
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Batch",
-            "price": 79.9,
-            "priceCurrency": "USD"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "When does my subscription renew?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "It renews at the listed price on your chosen billing schedule unless cancelled. Check the first charge and any tax in checkout before paying."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "When do Batch allowances reset?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "They reset monthly from the subscription start date on either billing schedule. Unused allowance does not roll over, and free file checks do not count against it."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I cancel?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cancel in your account before renewal. You keep access through the paid period."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if Batch isn’t delivered?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "If Batch isn’t delivered within seven days of purchase, you can get a full refund. See the refund policy for how to request it."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where can I read about account and payment data?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The privacy policy explains what sign-in and checkout providers handle."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Audio BPM Calculator Pricing"
   }
 }

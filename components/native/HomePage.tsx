@@ -7,7 +7,7 @@ function Counts(){return <figure className="counts">{[60,120,240].map(bpm=><div 
 export default function HomePage({config,route,content}:NativeRouteProps){
  const u=uiStringsFor(config.language);
  const action=<a className="ss-primary" href="#tool">{u.back}</a>;
- return <><SiteHeader config={config} path={route.path}/><main id="main">{content.sections.map(s=>{
+ return <><SiteHeader config={config} currentPath={route.path}/><main id="main">{content.sections.map(s=>{
  if(s.id==='tool')return <HeroTool key={s.id} id="tool" title={content.h1} intro={content.heroText} lead={s.body}><Tempo u={u}/></HeroTool>;
  if(s.id==='back-to-tool')return <div id={s.id} key={s.id}>{!!content.faq?.length&&<Section title={u.faq}><Faq items={content.faq}/></Section>}<Closing title={s.title} line={s.body} action={action}/></div>;
  const list=s.items||s.steps;

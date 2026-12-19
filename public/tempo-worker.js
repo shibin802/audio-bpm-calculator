@@ -24,8 +24,15 @@ self.onmessage = ({data}) => {
     self.postMessage({more:true});return;
   }
   const windows=Math.max(1,Math.ceil(index/3200)), sums=new Float64Array(401), winners=[];
+  // Remove the local noise floor so sustained notes don't dominate percussion.
+  const clean=new Float32Array(index+1);
+  let floor=0;
+  for(let i=-24;i<index;i++){
+    floor+=(onset[i+24]||0)-(onset[i-25]||0);
+    if(i>=0)clean[i]=Math.max(0,onset[i]-floor/49);
+  }
   const smooth=new Float32Array(index);
-  for(let i=0;i<index;i++) smooth[i]=onset[i]+.6*((onset[i-1]||0)+onset[i+1]);
+  for(let i=0;i<index;i++) smooth[i]=clean[i]+.8*((clean[i-1]||0)+clean[i+1])+.5*((clean[i-2]||0)+(clean[i+2]||0));
   for(let w=0;w<windows;w++){
     const start=w*3200, end=Math.min(index,start+3200), corr=new Float64Array(811);
     let norm=0;
@@ -38,7 +45,19 @@ self.onmessage = ({data}) => {
       }
       let best=0, peak=0;
       for(let lag=50;lag<=240;lag++){
-        const base=corr[lag], score=(base + .52*corr[lag*2]+.24*corr[lag*3]+.14*(corr[lag*4]||0))*Math.exp(-.43*Math.log(lag/107)**2);
+        // Reward repetitions across whole bars: a syncopated riff may have
+        // a much stronger 8-beat cycle than its quarter-note onsets.
+        let bars=0;
+        for(const beats of [4,8,16]){
+          if(lag*beats>end-start-320)continue;
+          let peakDot=0;
+          for(let k=lag*beats-beats/2;k<=lag*beats+beats/2;k++){
+            let dot=0;for(let j=start+k;j<end;j++)dot+=smooth[j]*smooth[j-k];
+            peakDot=Math.max(peakDot,dot);
+          }
+          bars+=peakDot/norm;
+        }
+        const base=corr[lag], score=(base + .52*corr[lag*2]+.24*corr[lag*3]+.64*bars)*Math.exp(-.43*Math.log(lag/107)**2);
         sums[lag]+=score;
         if(score>peak){peak=score;best=lag;}
       }
