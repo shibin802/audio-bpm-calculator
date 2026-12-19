@@ -1,19 +1,25 @@
 {
-  "title": "Audio BPM Calculator Cookie Policy",
-  "description": "See why Audio BPM Calculator uses essential cookies for sign-in and checkout and how to clear them.",
+  "title": "Cookie Policy — Audio BPM Calculator",
+  "description": "Cookie Policy for Audio BPM Calculator: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "The site does not use advertising or tracking cookies.",
+  "heroText": "This page states the cookie policy for Audio BPM Calculator. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "essential",
-      "title": "Essential cookies",
-      "body": "Sign-in and hosted checkout use cookies to maintain your session and complete a purchase. These cookies are necessary for the actions you request, so there is no separate consent prompt."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "clear",
-      "title": "Clear cookies",
-      "body": "Remove this site’s cookies in your browser settings to end the stored session. If you return to sign in or pay, the necessary cookies may be set again."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-19"
+  }
 }

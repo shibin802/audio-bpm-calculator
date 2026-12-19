@@ -17,7 +17,20 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
+  skip:'Skip to calculator and content', menu:'Menu', credit:'Made with ShipSite.ai',
+  choose:'Choose audio file', drop:'or drop one recording here', hint:'Your recording stays in your browser.',
+  swap:'Change file', cancel:'Cancel', retry:'Try again', many:'Choose just one recording at a time.',
+  reading:'Reading file', decoding:'Decoding audio', scanning:'Finding beats', windows:'windows checked',
+  decodeError:'Could not decode this file. Try a playable MP3 or WAV recording.',
+  readError:'Could not read this file. Choose a local copy and try again.',
+  analysisError:'Could not analyze the audio. Try a shorter excerpt in this browser.',
+  silent:'No repeated beat found. Try a longer section with a clear pulse.',
+  weak:'Uncertain pulse. Listen for drift before copying.',
+  candidate:'BPM candidates', tempo:'Click tempo', bpm:'BPM', half:'Half-time', normal:'Estimated', double:'Double-time',
+  play:'Play with clicks', pause:'Pause', seek:'Recording position', playError:'Playback stopped. Press Play to retry.',
+  copy:'Copy confirmed BPM', copied:'Copied', manual:'Copy this BPM manually', result:'BPM results',
+  faq:'Frequently asked questions', freeCost:'$0',replyAddress:'Reply email',messageText:'Message',sendNote:'Send message',sendingNote:'Sending…',sentNote:'Message saved. Thank you.',failedNote:'Your message was not saved. Check your email address and try again.',subjectText:'Subject',back:'Return to the calculator', more:'I have more recordings to check', plans:'See pricing',
+  beat:'Click spacing', seconds:'s',
   // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
 } satisfies Record<string, string>;
 
