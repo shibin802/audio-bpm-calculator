@@ -75,6 +75,7 @@ function Mark(){return <svg viewBox="0 0 404 124" width="404" height="124" fill=
 export default function Tempo({u}:{u:Labels}){
  const [file,setFile]=useState<File>(),[step,setStep]=useState(0),[done,setDone]=useState(0),[count,setCount]=useState(''),[error,setError]=useState(''),[answer,setAnswer]=useState<Answer>();
  const [over,setOver]=useState(false);
+ const picker=useRef<HTMLInputElement>(null);
  const job=useRef<{reader:FileReader;worker?:Worker}|null>(null);
  const [demo,setDemo]=useState(false);
  const sample=useRef<AbortController|null>(null),[loading,setLoading]=useState(false);
@@ -127,13 +128,13 @@ export default function Tempo({u}:{u:Labels}){
  return <div data-capability="tempo" data-operation="tool-spec" data-state={state} data-error={error?'audio':undefined}>
   <ToolFrame label={u.choose} state={state}>
    <Dropzone over={over}>
-    <label className="pick" onDragOver={e=>{e.preventDefault();setOver(true);}} onDragLeave={()=>setOver(false)} onDrop={e=>{e.preventDefault();setOver(false);const files=e.dataTransfer.files;if(files.length>1){clear();setError(u.many);}else if(files[0])start(files[0]);}}>
+    <div className="pick" onDragOver={e=>{e.preventDefault();setOver(true);}} onDragLeave={()=>setOver(false)} onDrop={e=>{e.preventDefault();setOver(false);const files=e.dataTransfer.files;if(files.length>1){clear();setError(u.many);}else if(files[0])start(files[0]);}}>
      {!file&&<Mark/>}
      {file&&<span className="filename">{file.name}</span>}
-     <span className={file?'quiet':'ss-primary'}>{file?u.swap:u.choose}</span>
+     {file?<span className="quiet">{u.swap}</span>:<button type="button" className="ss-primary" onClick={()=>picker.current?.click()}>{u.choose}</button>}
      {!file&&<span>{u.drop}</span>}
-     <input type="file" data-tool-input="audio" data-jtbd-action="" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac,.opus" aria-label={file?u.swap:u.choose} onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f)start(f);}}/>
-    </label>
+     <input ref={picker} tabIndex={file?0:-1} type="file" data-tool-input="audio" data-jtbd-action="" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac,.opus" aria-label={file?u.swap:u.choose} onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f)start(f);}}/>
+    </div>
    </Dropzone>
    {!!step&&<div className="wait"><p role="status">{stages.map((label,i)=><span key={i} aria-current={i===step-1?'step':undefined}>{i<step-1?'✓ ':''}{label}</span>)}</p><progress aria-label={stages[step-1]} value={step===2?undefined:done} max="100"/>{count}<button type="button" className="quiet" onClick={clear}>{u.cancel}</button></div>}
    {error&&<p role="alert">{error}</p>}
