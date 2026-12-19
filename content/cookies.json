@@ -1,0 +1,25 @@
+{
+  "title": "Cookie Policy — Audio BPM Calculator",
+  "description": "Cookie Policy for Audio BPM Calculator: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Audio BPM Calculator. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "The [calculator](/) uses no non-essential cookies, so there’s no consent banner. Your audio stays in the browser during a check, and the site doesn’t use cookies to link your visits. If we introduce analytics or advertising cookies, we’ll update this policy first and ask for consent where required."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "Audio BPM Calculator is independent and unofficial. We aren’t affiliated with the products or trademark holders named here, and they don’t sponsor or endorse the site. Each trademark belongs to its owner."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-19"
+  }
+}

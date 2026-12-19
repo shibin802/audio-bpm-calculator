@@ -1,0 +1,40 @@
+{
+  "title": "Audio BPM Calculator — Refund Policy",
+  "description": "Find out how to request a refund for an undelivered Batch purchase or report a billing problem.",
+  "h1": "Refund Policy",
+  "heroText": "If you paid for Batch and we didn’t deliver what you bought, we’ll refund your payment. Audio BPM Calculator is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "request-a-refund",
+      "title": "Request a refund",
+      "body": "Open the [contact form](/contact/), enter your reply email and put “Refund” in the subject. Include your receipt reference, charge date, amount and what you didn’t receive. Don’t send passwords, card numbers or audio files."
+    },
+    {
+      "id": "check-your-charge",
+      "title": "Check your charge",
+      "body": "Batch isn’t currently for sale. The free calculator has no checkout. If you see a charge you don’t recognize, compare the merchant on your statement with the receipt before reporting it.",
+      "items": [
+        {
+          "title": "Renewals",
+          "body": "If you need to stop future payments, ask for cancellation. To request a refund as well, identify the specific payment you want returned."
+        },
+        {
+          "title": "Rights under law",
+          "body": "You keep all refund rights provided by applicable law."
+        }
+      ]
+    },
+    {
+      "id": "try-before-paying",
+      "title": "Check a file for free",
+      "body": "The [free file tempo check](/) works without payment or an account. You can hear clicks against your recording, compare half-time and double-time, and copy the BPM you choose."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "url": "https://site.example/refund/"
+  }
+}

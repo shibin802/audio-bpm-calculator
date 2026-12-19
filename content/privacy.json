@@ -1,0 +1,45 @@
+{
+  "title": "Privacy Policy — Audio BPM Calculator",
+  "description": "Privacy Policy for Audio BPM Calculator: data practices, commitments, and how to reach the operator.",
+  "h1": "Privacy Policy",
+  "heroText": "This page states the privacy policy for Audio BPM Calculator. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "The [calculator](/) uses your recording and selected tempo to perform the check you request. It runs in your browser. There’s no account or checkout for this free tool, so we don’t collect sign-in or payment details here.\n\nWhen you contact us, we store your email address, subject and message so we can investigate and reply. Our legitimate interests in preventing spam and improving the tool also guide how we handle request limits and anonymous counts.\n\nThe live site counts visits, clicks, checks and errors in aggregate. These counts use no cookies, visitor or session identifiers or storage on your device. We don’t count browsers that send Do Not Track or Global Privacy Control."
+    },
+    {
+      "id": "processors",
+      "title": "Who processes the data",
+      "body": "Your browser decodes and plays the audio. Cloudflare hosts the site and processes network requests, including your IP address, to deliver pages and protect the service. Its database stores contact messages and anonymous usage events for the operator. A short-lived code derived from the request address limits repeated messages."
+    },
+    {
+      "id": "retention",
+      "title": "How long we keep data",
+      "body": "Replace the file or close the page to end the current check. A BPM you copy stays on your clipboard until you clear or replace it. Message limits expire after one minute. We keep support information as needed to handle requests and follow-up, and retain anonymous usage records to compare performance over time."
+    },
+    {
+      "id": "rights-contact",
+      "title": "Your rights",
+      "body": "Ask to see, correct or delete information relating to you through the [contact form](/contact/). Include the email address used for the original message so we can find it. The operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "Audio BPM Calculator is an independent, unofficial site. No product or trademark holder described here sponsors or endorses it, and we aren’t affiliated with them. Trademarks belong to their respective owners."
+    },
+    {
+      "id": "your-files",
+      "title": "Your files",
+      "body": "The tempo check uploads neither audio nor filenames. Anonymous task events can tell us whether a check succeeded or failed, but they can’t recover a recording. Please leave private filenames and audio out of support requests too."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-19"
+  }
+}

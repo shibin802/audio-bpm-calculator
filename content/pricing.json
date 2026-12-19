@@ -1,0 +1,89 @@
+{
+  "title": "Audio BPM Calculator Pricing",
+  "description": "Audio BPM Calculator is free for one recording at a time. Compare the current file check with planned Batch features.",
+  "h1": "Audio BPM Calculator Pricing",
+  "heroText": "For producers checking an unfamiliar recording or organizing tempos across a collection of takes.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Free file checks",
+      "body": "Check as many takes as you need, one recording at a time. No account or payment details are required.",
+      "items": [
+        {
+          "title": "Find the beat.",
+          "body": "Choose a recording to estimate its tempo in your browser."
+        },
+        {
+          "title": "Listen before you decide.",
+          "body": "Compare the click with your track and try a slower or faster count."
+        },
+        {
+          "title": "Copy the BPM.",
+          "body": "Take the selected number straight into your project’s tempo field."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare workflows",
+      "body": "Batch is coming soon. The collection review and CSV export shown below are planned features, not part of the current calculator.",
+      "table": {
+        "caption": "Tempo review and export",
+        "columns": [
+          "Task",
+          "Free",
+          "Batch"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Listen and confirm",
+              "Check the current recording against clicks",
+              "Review each take within the batch"
+            ]
+          },
+          {
+            "cells": [
+              "Take results into a project",
+              "Copy the chosen BPM",
+              "Export confirmed BPMs to CSV"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Pricing questions",
+      "body": "The free calculator has no subscription or trial period."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a second recording cost extra?",
+      "answer": "No. Copy your first tempo before you choose another file, because the new result replaces the previous one."
+    },
+    {
+      "question": "Do I have to pay to hear the clicks?",
+      "answer": "No. Playback, the click and the alternate tempo counts are included with each check."
+    },
+    {
+      "question": "Can I keep a list of tempos?",
+      "answer": "Paste the number for each take into your own spreadsheet beside its filename. The calculator doesn’t save a library of your tracks."
+    },
+    {
+      "question": "Can I order Batch now?",
+      "answer": "No. Batch isn’t for sale, and you can’t reserve it or start a paid plan here."
+    },
+    {
+      "question": "What if I see a charge I don’t recognize?",
+      "answer": "Check the merchant on the receipt. This calculator isn’t taking payments. If the receipt names Audio BPM Calculator, use the contact form and include the reference, never a card number."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Audio BPM Calculator Pricing"
+  }
+}
