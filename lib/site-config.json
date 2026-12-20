@@ -290,7 +290,7 @@
         },
         {
           "type": "tool",
-          "variant": "长短拍文件入口原位换为速度算式",
+          "variant": "Long and short beat file input replaced in place by the tempo calculation",
           "source": "tool",
           "capability": "tempo"
         },
@@ -361,7 +361,7 @@
           },
           {
             "type": "actions",
-            "variant": "联系表单与发送反馈",
+            "variant": "Contact form and submission feedback",
             "source": "message-details"
           },
           {
@@ -494,7 +494,7 @@
           },
           {
             "type": "tool",
-            "variant": "长短拍文件入口原位换为速度算式",
+            "variant": "Long and short beat file input replaced in place by the tempo calculation",
             "source": "tool",
             "capability": "tempo"
           },
@@ -539,7 +539,7 @@
           "required": true,
           "typical": {
             "kind": "instrumental",
-            "profile": "一分钟有清晰鼓点的循环录音，立体声 WAV，约10 MB"
+            "profile": "One-minute loop recording with clear drums, stereo WAV, about 10 MB"
           }
         }
       ],

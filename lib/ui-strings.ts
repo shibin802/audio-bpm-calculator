@@ -30,7 +30,7 @@ const primary = {
   candidate:'BPM candidates', tempo:'Click tempo', bpm:'BPM', half:'Half-time', normal:'Estimated', double:'Double-time',
   play:'Play with clicks', pause:'Pause', seek:'Recording position', playError:'Playback failed. Try a browser with Web Audio to hear the clicks.',
   copy:'Copy confirmed BPM', copied:'Copied', manual:'Copy this BPM manually', result:'BPM results',
-  faq:'Frequently asked questions', freeCost:'$0',replyAddress:'Reply email',messageText:'Message',sendNote:'Send message',sendingNote:'Sending…',sentNote:'Message saved. Thank you.',failedNote:'Your message was not saved. Check your email address and try again.',subjectText:'Subject',back:'Return to the calculator', more:'I have more recordings to check', plans:'See pricing',
+  faq:'Frequently asked questions', freeCost:'$0',replyAddress:'Reply email',messageText:'Message',sendNote:'Send message',sendingNote:'Sending…',sentNote:'Message saved. Thank you.',failedNote:'Your message was not saved. Check your email address and try again.',subjectText:'Subject',back:'Choose audio file', more:'I have more recordings to check', plans:'See pricing',
   beat:'Click spacing', seconds:'s',
   // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
 } satisfies Record<string, string>;

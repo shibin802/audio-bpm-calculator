@@ -8,6 +8,6 @@ export default function PrivacyPage({config,route,content}:NativeRouteProps){
  const u=uiStringsFor(config.language);
  return <><SiteHeader config={config} currentPath={route.path}/><main id="main" className="inside"><article>
  <Container><div className="insideTitle"><h1>{content.h1}</h1><p>{renderCopy(content.heroText)}</p></div></Container>
-{content.sections.map(s=><Section id={s.id} key={s.id} title={s.title} band={s.id==='your-files'}>{s.body}</Section>)}
+{content.sections.map(s=><Section className="ss-body" id={s.id} key={s.id} title={s.title} band={s.id==='your-files'}>{s.body}</Section>)}
  </article></main><SiteFooter config={config}/></>;
 }
