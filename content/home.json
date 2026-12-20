@@ -41,6 +41,26 @@
       ]
     },
     {
+      "id": "listed-tempo",
+      "title": "Why does my BPM differ from the listed tempo?",
+      "body": "A track listing might count the main drum accents at 80 BPM, while an audio BPM analyzer picks up the notes halfway between them and measures 160 BPM. Both counts can describe the same recording. At 80 BPM, each beat lasts 0.75 seconds. At 160 BPM, two beats fit into that same space."
+    },
+    {
+      "id": "check-both-counts",
+      "title": "Check both counts on the same recording",
+      "body": "When you use this audio BPM analyzer online, the file stays in your browser. Open the local recording listed at 80 BPM and use the same chorus for both checks.",
+      "items": [
+        {
+          "title": "Listen at 160 and 80 BPM",
+          "body": "If the result is 160 BPM, press Play with clicks. Note where the chorus starts. Under Click tempo, select Half-time and drag the slider back to that spot. At 80 BPM you should hear every other click. If you start at 80 BPM, use Double-time to try 160."
+        },
+        {
+          "title": "Check for drift before choosing a grid",
+          "body": "Move the slider to a later chorus. If the clicks gradually pull ahead of the drums or fall behind, check the tempo of that passage separately. If both counts stay in time, choose the grid that suits your edit: 80 for the main accents or 160 for cuts between them."
+        }
+      ]
+    },
+    {
       "id": "example-and-limits",
       "title": "What the number means",
       "body": "If a drum loop has a beat every 0.5 seconds, the calculation is 60 ÷ 0.5 = 120 BPM. That calculation assumes the gap between beats stays the same.",
