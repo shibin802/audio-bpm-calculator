@@ -37,7 +37,9 @@ export function clickMix(buffer:Recording,period:number,phase:number){
 export async function decodeLocal(bytes:ArrayBuffer):Promise<Recording>{
  const head=new Uint8Array(bytes);
  if(head[0]===82&&head[1]===73)return decodeWave(bytes);
- const {MPEGDecoder}=await import('mpg123-decoder');
+ const {MPEGDecoder}=await import('mpg123-decoder').catch(cause=>{
+  const error=new Error('Decoder unavailable',{cause});error.name='DecoderLoadError';throw error;
+ });
  const decoder=new MPEGDecoder();
  try {
   await decoder.ready;
