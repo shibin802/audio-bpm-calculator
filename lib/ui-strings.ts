@@ -21,6 +21,8 @@ const primary = {
   example:'Try an example (2.3 MB)', loadingDemo:'Loading example…', demoError:'Could not load the recording. Try again or choose a file.', songCredit:'"Funk Game Loop" by Kevin MacLeod', license:'CC BY 4.0', choose:'Choose audio file', drop:'or drop one recording here', hint:'Your recording stays in your browser.',
   swap:'Change file', cancel:'Cancel', retry:'Try again', many:'Choose just one recording at a time.',
   reading:'Reading file', decoding:'Decoding audio', scanning:'Finding beats', windows:'windows checked',
+  chunkError:'Could not load the MP3 decoder. Your file is still here.',
+  chunkNotice:'Part of the tool did not load. Check your connection and try the same action again here.',
   needWav:'This browser needs an MP3 or PCM WAV recording. For other formats try a browser with Web Audio.',
   decodeError:'Could not decode this file. Try a playable MP3 or WAV recording.',
   readError:'Could not read this file. Choose a local copy and try again.',

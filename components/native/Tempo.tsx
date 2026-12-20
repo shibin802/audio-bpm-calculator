@@ -75,6 +75,12 @@ function Mark(){return <svg viewBox="0 0 404 124" width="404" height="124" fill=
  <path d="M202 73V18m-24 24 24-24 24 24m-62 36v14q0 10 10 10h56q10 0 10-10V78"/></svg>;}
 export default function Tempo({u}:{u:Labels}){
  const [file,setFile]=useState<File>(),[step,setStep]=useState(0),[done,setDone]=useState(0),[count,setCount]=useState(''),[error,setError]=useState(''),[answer,setAnswer]=useState<Answer>();
+ const [chunkFailed,setChunkFailed]=useState(false);
+ useEffect(()=>{
+  function notify(){setChunkFailed(true)}
+  window.addEventListener('tool-chunk-error',notify);
+  return ()=>window.removeEventListener('tool-chunk-error',notify);
+ },[]);
  const [over,setOver]=useState(false);
  const picker=useRef<HTMLInputElement>(null);
  const job=useRef<{reader:FileReader;worker?:Worker}|null>(null);
@@ -90,7 +96,7 @@ export default function Tempo({u}:{u:Labels}){
  }
  function terminate(){sample.current?.abort();sample.current=null;setLoading(false);const prev=job.current;job.current=null;prev?.worker?.terminate();prev?.reader.abort();}
  useEffect(()=>terminate,[]);
- function clear(){terminate();setStep(0);setDone(0);setCount('');setFile(undefined);setAnswer(undefined);setError('');}
+ function clear(){setChunkFailed(false);terminate();setStep(0);setDone(0);setCount('');setFile(undefined);setAnswer(undefined);setError('');}
  function start(f:File,isDemo=false){
   clear();setDemo(isDemo);setFile(f);setStep(1);
   const reader=new FileReader(), current:{reader:FileReader;worker?:Worker}={reader};job.current=current;
@@ -101,7 +107,7 @@ export default function Tempo({u}:{u:Labels}){
   reader.onload=async()=>{
    if(!active())return;setStep(2);
    let buffer:Recording;
-   try{buffer=typeof OfflineAudioContext==='undefined'?await decodeLocal(reader.result as ArrayBuffer):await new OfflineAudioContext(1,1,22050).decodeAudioData(reader.result as ArrayBuffer);}catch{fail(typeof OfflineAudioContext==='undefined'?u.needWav:u.decodeError);return;}
+   try{buffer=typeof OfflineAudioContext==='undefined'?await decodeLocal(reader.result as ArrayBuffer):await new OfflineAudioContext(1,1,22050).decodeAudioData(reader.result as ArrayBuffer);}catch(err){if(err instanceof Error && err.name==='DecoderLoadError'){fail(u.chunkError);return;}fail(typeof OfflineAudioContext==='undefined'?u.needWav:u.decodeError);return;}
    if(!active())return;
    setStep(3);setDone(40);
    try{
@@ -138,7 +144,9 @@ export default function Tempo({u}:{u:Labels}){
     </div>
    </Dropzone>
    {!!step&&<div className="wait"><p role="status">{stages.map((label,i)=><span key={i} aria-current={i===step-1?'step':undefined}>{i<step-1?'✓ ':''}{label}</span>)}</p><progress aria-label={stages[step-1]} value={step===2?undefined:done} max="100"/>{count}<button type="button" className="quiet" onClick={clear}>{u.cancel}</button></div>}
-   {error&&<p role="alert">{error}</p>}
+   {(error||chunkFailed)&&<p role="alert">{chunkFailed&&!error?u.chunkNotice:error}
+    {file&&error===u.chunkError&&<button type="button" className="quiet" onClick={()=>start(file,demo)}>{u.retry}</button>}
+   </p>}
    {answer&&<Result answer={answer} u={u}/>}
    {!file&&<p className="hint">{u.hint} <button type="button" className="quiet" data-shipsite-example="audio" onClick={example} disabled={loading}>{loading?u.loadingDemo:u.example}</button></p>}
   {(!file||demo)&&<small className="songCredit" data-shipsite-example-credit><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Funk%20Game%20Loop.mp3">{u.songCredit}</a> (<a href="https://creativecommons.org/licenses/by/4.0/">{u.license}</a>)</small>}

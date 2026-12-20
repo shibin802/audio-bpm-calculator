@@ -11,10 +11,37 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-// A late import can fail during export. Capture edits before handlers clear
-// their file inputs. A reload loses the in-memory files even if text survives.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;var edited=false;function edit(){edited=true}["input","change","drop","paste"].forEach(function(type){addEventListener(type,edit,true)});function once(){if(edited)return;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+// Capture before a tool handler can clear the picker or start async work.
+const CHUNK_RELOAD_SCRIPT = `(function(){
+  var key='shipsite-chunk-reload:'+location.pathname, interacted=false;
+  function protect(){interacted=true}
+  ['input','change','paste','drop','submit'].forEach(function(type){addEventListener(type,protect,true)});
+  ['click','pointerdown','keydown'].forEach(function(type){
+    addEventListener(type,function(e){
+      if(e.target.closest && e.target.closest('[data-capability],[data-jtbd-action],button,input,select,textarea'))protect();
+    },true);
+  });
+  function recover(){
+    if(!interacted){
+      try{
+        if(!sessionStorage.getItem(key)){
+          sessionStorage.setItem(key,'1');
+          location.reload();
+          return;
+        }
+      }catch(e){}
+    }
+    window.dispatchEvent(new Event('tool-chunk-error'));
+  }
+  addEventListener('error',function(e){
+    var t=e.target;
+    if(t && (t.tagName==='SCRIPT'||t.tagName==='LINK') && String(t.src||t.href||'').includes('/_next/static/'))recover();
+  },true);
+  addEventListener('unhandledrejection',function(e){
+    var r=e.reason;
+    if(r && (r.name==='ChunkLoadError'||/ChunkLoadError|Loading (?:CSS )?chunk .+ failed|Failed to load chunk|Failed to fetch dynamically imported module/i.test(String(r.message||r))))recover();
+  });
+})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
