@@ -1,3 +1,4 @@
+import {auth} from './google.mjs';
 const id = prefix => prefix + Array.from(crypto.getRandomValues(new Uint8Array(8)), n=>n.toString(16).padStart(2,'0')).join('');
 const reply = (value, status=200) => Response.json(value,{status, headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const error = (status,code) => reply({ok:false,error:code},status);
@@ -34,14 +35,12 @@ export async function api(req,env){
   const {pathname:path,origin}=new URL(req.url);
   const post=['/api/_site/contact','/api/_site/events','/api/auth/logout','/api/pay/webhook','/api/batch/authorize','/api/batch/export'].includes(path);
   if(req.method!==(post?'POST':'GET'))return error(405,'method_not_allowed');
-  // The public release is free-first: no account sessions, purchases or batch grants.
+  // The public release is free-first: no account entry points, purchases or batch grants.
   switch(path){
     case '/api/pay/status':return reply({ready:false,keysBound:false,mode:'setup',products:[],project:env.SHIPSITE_PROJECT_ID});
     case '/api/pay/plan':return reply(free);
-    case '/api/auth/config':return reply({enabled:false,google:false,configured:false});
-    case '/api/auth/me':return reply({authenticated:false,user:null,plan:free});
-    case '/api/auth/logout':return reply({ok:true});
-    case '/api/auth/google/start':case '/api/auth/google/callback':return error(503,'sign_in_unavailable');
+    case '/api/auth/config':case '/api/auth/me':case '/api/auth/logout':
+    case '/api/auth/google/start':case '/api/auth/google/callback':return auth(req,env,free);
     case '/api/pay/checkout':case '/api/pay/portal':case '/api/pay/webhook':case '/api/pay/return':return error(503,'sales_disabled');
     case '/api/batch/authorize':case '/api/batch/export':return error(403,'plan_required');
     case '/api/_site/contact':case '/api/_site/events':break;
