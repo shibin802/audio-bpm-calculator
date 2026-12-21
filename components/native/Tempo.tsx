@@ -147,7 +147,7 @@ export default function Tempo({u}:{u:Labels}){
    {(error||chunkFailed)&&<p role="alert">{chunkFailed&&!error?u.chunkNotice:error}
     {file&&error===u.chunkError&&<button type="button" className="quiet" onClick={()=>start(file,demo)}>{u.retry}</button>}
    </p>}
-   {answer&&<Result answer={answer} u={u}/>}
+   {answer&&<><Result answer={answer} u={u}/><small className="songCredit">Did the clicks match your beat? <a href="/contact/">Share feedback (optional)</a></small></>}
    {!file&&<p className="hint">{u.hint} <button type="button" className="quiet" data-shipsite-example="audio" onClick={example} disabled={loading}>{loading?u.loadingDemo:u.example}</button></p>}
   {(!file||demo)&&<small className="songCredit" data-shipsite-example-credit><a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Funk%20Game%20Loop.mp3">{u.songCredit}</a> (<a href="https://creativecommons.org/licenses/by/4.0/">{u.license}</a>)</small>}
   </ToolFrame>

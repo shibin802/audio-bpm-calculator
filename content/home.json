@@ -43,16 +43,16 @@
     {
       "id": "listed-tempo",
       "title": "Why does my BPM differ from the listed tempo?",
-      "body": "A track listing might count the main drum accents at 80 BPM, while an audio BPM analyzer picks up the notes halfway between them and measures 160 BPM. Both counts can describe the same recording. At 80 BPM, each beat lasts 0.75 seconds. At 160 BPM, two beats fit into that same space."
+      "body": "A track listing might count only the main drum accents. An audio BPM analyzer can also pick up notes halfway between them. Both counts describe the same recording."
     },
     {
       "id": "check-both-counts",
       "title": "Check both counts on the same recording",
-      "body": "When you use this audio BPM analyzer online, the file stays in your browser. Open the local recording listed at 80 BPM and use the same chorus for both checks.",
+      "body": "When you use this audio BPM analyzer online, the file stays in your browser. Open the same local recording and use the same chorus for both checks.",
       "items": [
         {
-          "title": "Listen at 160 and 80 BPM",
-          "body": "If the result is 160 BPM, press Play with clicks. Note where the chorus starts. Under Click tempo, select Half-time and drag the slider back to that spot. At 80 BPM you should hear every other click. If you start at 80 BPM, use Double-time to try 160."
+          "title": "Compare the clicks by ear",
+          "body": "If the result is 160 BPM, press Play with clicks. Note where the chorus starts. Under Click tempo, select Half-time and drag the slider back to that spot. You should hear every other click. If you start with the slower count, use Double-time to try 160."
         },
         {
           "title": "Check for drift before choosing a grid",
