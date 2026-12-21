@@ -1,6 +1,6 @@
 {
   "title": "Audio BPM Calculator Pricing",
-  "description": "Audio BPM Calculator is free for one recording at a time. Compare the current file check with planned Batch features.",
+  "description": "Audio BPM Calculator pricing: check one recording at a time for free. Batch review and CSV export are coming soon.",
   "h1": "Audio BPM Calculator Pricing",
   "heroText": "For producers checking an unfamiliar recording or organizing tempos across a collection of takes.",
   "ctas": [],
@@ -49,6 +49,13 @@
               "Copy the chosen BPM",
               "Export confirmed BPMs to CSV"
             ]
+          },
+          {
+            "cells": [
+              "Example: Funk Game Loop",
+              "Run the calculator’s example audio. Listen with clicks, then copy 105 BPM into your notes by hand.",
+              "Illustrative CSV row (track, BPM): Funk Game Loop,105. Batch export is not available yet."
+            ]
           }
         ]
       }
@@ -73,8 +80,8 @@
       "answer": "Paste the number for each take into your own spreadsheet beside its filename. The calculator doesn’t save a library of your tracks."
     },
     {
-      "question": "Can I order Batch now?",
-      "answer": "No. Batch isn’t for sale, and you can’t reserve it or start a paid plan here."
+      "question": "Is there a subscription to cancel or a payment to refund?",
+      "answer": "No. The calculator is free. Batch isn’t available to order or reserve, so there’s no subscription to cancel and no payment to refund."
     },
     {
       "question": "What if I see a charge I don’t recognize?",
