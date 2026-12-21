@@ -41,6 +41,26 @@
       ]
     },
     {
+      "id": "click-drift",
+      "title": "Do the clicks start off beat or drift over time?",
+      "body": "If each click lands just as far ahead of the kick as the last one, the starting alignment may be off even when the BPM is right. If the gap grows beat by beat, try another BPM candidate. If the drift only happens in one passage, the tempo may change there. Check that passage separately."
+    },
+    {
+      "id": "check-two-points",
+      "title": "Check two points in the same recording",
+      "body": "Choose Try an example. Leave Click tempo on Estimated and press Play with clicks.",
+      "items": [
+        {
+          "title": "Start at 0:08",
+          "body": "Drag the slider to 0:08. Listen for several bars. Do the clicks land on the kick, just before it or just after it?"
+        },
+        {
+          "title": "Compare at 0:36",
+          "body": "Move the slider to 0:36 and listen for several more bars. Notice whether the gap stays the same or grows. Choose another tempo under BPM candidates and repeat both checks. Which tempo follows the drums more closely at both points?"
+        }
+      ]
+    },
+    {
       "id": "listed-tempo",
       "title": "Why does my BPM differ from the listed tempo?",
       "body": "A track listing might count only the main drum accents. An audio BPM analyzer can also pick up notes halfway between them. Both counts describe the same recording."
