@@ -578,9 +578,9 @@
       "Estimate BPM candidates from a local audio file, play the original with synchronized clicks at the estimated, half-time, or double-time BPM, and copy the confirmed BPM."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -682,13 +682,6 @@
   ],
   "footerNote": "Audio BPM Calculator is independently run by its owner.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-F37CFB90EC",
     "gtm": "GTM-PPK8CLLF",
