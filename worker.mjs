@@ -164,6 +164,10 @@ export function publicHostRedirect(request, env) {
   try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
   if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
       !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  if (url.hostname.endsWith(".workers.dev")) {
+    url.hostname = site.hostname;
+    return url.href;
+  }
   const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
   if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
       /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
@@ -202,7 +206,7 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
-    if (canonical) return Response.redirect(canonical, 308);
+    if (canonical) return Response.redirect(canonical, new URL(request.url).hostname.endsWith(".workers.dev") ? 301 : 308);
     if(new URL(request.url).pathname.startsWith("/api/"))return api(request,env);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
