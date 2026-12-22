@@ -690,7 +690,13 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-F37CFB90EC"
+    "ga4": "G-F37CFB90EC",
+    "clarity": "zwta2kqjwv",
+    "gtm": "GTM-PPK8CLLF",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "checkbpm.com"
+    }
   },
   "googleSiteVerification": "gefNG81E9xdCxnbSBVr97_FgMHnFjnmfYHd_FKqq7uA"
 }
