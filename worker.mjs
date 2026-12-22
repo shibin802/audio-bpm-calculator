@@ -43,7 +43,7 @@ const MEASUREMENT_SCRIPT_HOSTS = [
 const MEASUREMENT_CONNECT_HOSTS = [
   ...MEASUREMENT_SCRIPT_HOSTS,
   "https://*.analytics.google.com", "https://www.google.com",
-  "https://cloudflareinsights.com",
+  "https://cloudflareinsights.com", "https://c.bing.com",
 ];
 
 /** `policy` with the measurement hosts (plus `extraHosts`: the site's own Plausible and ad hosts from csp.json) in its connect-src and script-src. */

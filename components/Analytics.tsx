@@ -53,9 +53,16 @@ export default function Analytics() {
     if (cloudflare) load("https://static.cloudflareinsights.com/beacon.min.js", script => {
       script.setAttribute("data-cf-beacon", JSON.stringify({ token: cloudflare }));
     });
-    if (plausible?.src && plausible.domain) load(plausible.src, script => {
-      script.setAttribute("data-domain", plausible.domain);
-    });
+    if (plausible?.src && plausible.domain) {
+      try {
+        if (new URL(plausible.src).protocol !== "https:") return;
+      } catch {
+        return;
+      }
+      load(plausible.src, script => {
+        script.setAttribute("data-domain", plausible.domain);
+      });
+    }
   }, []);
   return null;
 }
