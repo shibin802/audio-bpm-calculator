@@ -1,3 +1,5 @@
+import site from '../lib/site-config.json' with {type:'json'};
+import {auth} from './google.mjs';
 const id = prefix => prefix + Array.from(crypto.getRandomValues(new Uint8Array(8)), n=>n.toString(16).padStart(2,'0')).join('');
 const reply = (value, status=200) => Response.json(value,{status, headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const error = (status,code) => reply({ok:false,error:code},status);
@@ -34,6 +36,8 @@ export async function api(req,env){
   const {pathname:path,origin}=new URL(req.url);
   const post=['/api/_site/contact','/api/_site/events','/api/auth/logout','/api/pay/webhook','/api/batch/authorize','/api/batch/export'].includes(path);
   if(req.method!==(post?'POST':'GET'))return error(405,'method_not_allowed');
+  const previewAuth=env.SHIPSITE_ENVIRONMENT==='preview' && site.runtimeRequirements?.requiresAuth && !site.freeFirstLaunch;
+  if(previewAuth && ['/api/auth/config','/api/auth/me','/api/auth/logout','/api/auth/google/start','/api/auth/google/callback'].includes(path))return auth(req,env,free);
   // The public release is free-first: no account sessions, purchases or batch grants.
   switch(path){
     case '/api/pay/status':return reply({ready:false,keysBound:false,mode:'setup',products:[],project:env.SHIPSITE_PROJECT_ID});
